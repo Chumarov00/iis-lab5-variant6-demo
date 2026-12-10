@@ -1,0 +1,23 @@
+{
+  "threshold": 0.25,
+  "no_shift": {
+    "open_tasks": 0.008906580744497523,
+    "estimated_hours": 0.011594552814411687,
+    "logged_hours": 0.008673979470656377,
+    "days_left": 0.02143206267340167,
+    "blocked_tasks": 0.003148699868511189,
+    "scope_changes": 0.008490807700557147,
+    "team_size": 0.010208156242869627,
+    "past_delay_rate": 0.015952101716521352
+  },
+  "shift": {
+    "open_tasks": 0.013094897431448468,
+    "estimated_hours": 0.008057405368120113,
+    "logged_hours": 0.0061919211181279635,
+    "days_left": 6.564965093425635,
+    "blocked_tasks": 0.001990081991629673,
+    "scope_changes": 9.338477809466953,
+    "team_size": 0.015330419173566106,
+    "past_delay_rate": 0.013969395845412461
+  }
+}

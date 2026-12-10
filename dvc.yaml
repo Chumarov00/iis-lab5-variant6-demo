@@ -1,0 +1,18 @@
+stages:
+  prepare:
+    cmd: python -m src.pipeline prepare
+    deps: [data/raw.csv, src/pipeline.py, src/common.py]
+    params: [split]
+    outs: [data/prepared]
+  train:
+    cmd: python -m src.pipeline train
+    deps: [data/raw.csv, data/prepared, src/pipeline.py, src/common.py, requirements-train.txt]
+    params: [train]
+    outs: [artifacts/model.joblib, artifacts/runs.json]
+  evaluate:
+    cmd: python -m src.pipeline evaluate --explain
+    deps: [data/prepared, artifacts/model.joblib, src/pipeline.py, src/common.py]
+    params: [evaluate]
+    metrics:
+      - artifacts/metrics.json:
+          cache: false

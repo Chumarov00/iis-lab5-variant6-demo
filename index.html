@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛР 5 · Риск задержки проекта</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top"><div class="brand">ИИС <span>/</span> Лабораторная № 5</div><nav><a href="#predict">Прогноз</a><a href="#results">Результаты</a><a href="./README.md">Исходный проект</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">MLOps · Вариант 6</p><h1>Риск срыва<br><em>срока проекта</em></h1><p>Учебная модель оценивает риск просрочки задачи по характеристикам проекта. Измените данные и получите прогноз.</p><a class="button" href="#predict">Рассчитать риск</a></section>
+<section class="calculator" id="predict"><div class="intro"><p class="eyebrow">Работающая модель</p><h2>Параметры проекта</h2><p>Введите данные и нажмите «Рассчитать». Для примера уже заполнена учебная карточка.</p><p class="note">Расчёт выполняется в браузере по параметрам обученной модели <strong>projects-v2</strong>. Данные синтетические и не отправляются на сервер.</p></div>
+<form id="form"><div class="grid">
+<label>Открытые задачи<input name="open_tasks" type="number" min="0" max="500" step="1" value="17" required></label>
+<label>Оценка работы, часы<input name="estimated_hours" type="number" min="0" max="20000" step="any" value="48" required></label>
+<label>Затрачено, часы<input name="logged_hours" type="number" min="0" max="20000" step="any" value="20" required></label>
+<label>Дней до срока<input name="days_left" type="number" min="0" max="730" step="1" value="4" required></label>
+<label>Заблокированные задачи<input name="blocked_tasks" type="number" min="0" max="500" step="1" value="3" required></label>
+<label>Изменения требований<input name="scope_changes" type="number" min="0" max="500" step="1" value="2" required></label>
+<label>Человек в команде<input name="team_size" type="number" min="1" max="1000" step="1" value="5" required></label>
+<label>Доля прошлых просрочек<input name="past_delay_rate" type="number" min="0" max="1" step="0.01" value="0.25" required><small>От 0 до 1. Например, 0,25 — четверть задач.</small></label>
+</div><p id="error" role="alert"></p><button class="button" type="submit">Рассчитать</button></form>
+<div class="result" id="result" hidden aria-live="polite"><span>Вероятность просрочки</span><strong id="probability"></strong><p id="decision"></p><small>Учебная оценка для синтетических данных. Порог классификации — 50%.</small></div></section>
+<section class="results" id="results"><p class="eyebrow">Проверка качества</p><h2>Что получилось в лабораторной</h2><div class="cards"><article><h3>0,849</h3><p>F1 на отложенной выборке исходных данных</p></article><article><h3>0,245</h3><p>F1 на контрольных данных со сдвигом</p></article><article><h3>0,78</h3><p>Порог качества для допуска модели</p></article></div><p>При ухудшении качества проверка остановила сборку в тестовом GitHub Actions. Полный проект включает Python API, DVC, MLflow и файлы развёртывания Kubernetes.</p><p class="note">Это браузерная демонстрация обученной модели. Python API, MLflow и языковая модель для этой страницы не запущены.</p></section>
+</main><footer>Учебный проект · Данные и результаты синтетические</footer><script src="./model.js"></script>
+</body></html>

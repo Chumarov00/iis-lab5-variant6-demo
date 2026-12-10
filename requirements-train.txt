@@ -1,0 +1,12 @@
+dvc==3.60.1
+pathspec<0.13
+joblib==1.5.1
+mlflow==2.22.0
+SQLAlchemy==2.0.41
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+PyYAML==6.0.2
+pytest==8.4.1
+httpx==0.28.1

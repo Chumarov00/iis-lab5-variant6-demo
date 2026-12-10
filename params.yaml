@@ -1,0 +1,11 @@
+split:
+  seed: 91
+train:
+  seed: 17
+  model_version: projects-v1
+quality:
+  min_f1: 0.78
+evaluate:
+  permutations: 5
+ci:
+  gate_case: baseline

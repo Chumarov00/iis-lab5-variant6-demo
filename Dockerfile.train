@@ -1,0 +1,8 @@
+# syntax=docker/dockerfile:1
+FROM python:3.12-slim-bookworm
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+WORKDIR /project
+COPY requirements-train.txt /tmp/requirements-train.txt
+RUN --mount=type=cache,target=/root/.cache/pip pip install -r /tmp/requirements-train.txt
+CMD ["bash"]

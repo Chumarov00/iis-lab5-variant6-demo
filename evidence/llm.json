@@ -1,0 +1,198 @@
+[
+  {
+    "text": "Конечно! Вот короткая сводка по проекту \"Сайт\" на русском языке:\n\n1",
+    "ttft_s": 39.0651,
+    "total_seconds": 71.8823,
+    "tokens": 28,
+    "tokens_per_s": 0.89,
+    "load_seconds": 22.0231,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Сайт",
+      "closed": 7,
+      "blocked": 2,
+      "note": "Макет готов, требуется согласование."
+    },
+    "job_id": "2b866494c9d74b78939b49fac1d3ea6d",
+    "submit_ms": 787.4,
+    "both_numbers_given": false,
+    "extra_numbers": [
+      1
+    ]
+  },
+  {
+    "text": "Конечно, давайте составим короткую сводку по проекту \"Расписание\" на русском я",
+    "ttft_s": 13.4135,
+    "total_seconds": 18.7953,
+    "tokens": 28,
+    "tokens_per_s": 5.41,
+    "load_seconds": 2.2259,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Расписание",
+      "closed": 3,
+      "blocked": 0,
+      "note": "Срок без изменений."
+    },
+    "job_id": "8851e2da7303438a887000e2ec577020",
+    "submit_ms": 469.1,
+    "both_numbers_given": false,
+    "extra_numbers": []
+  },
+  {
+    "text": "Конечно, вот короткая сводка по проекту \"Склад\":\n\n1. **Заблокированная задача",
+    "ttft_s": 4.0437,
+    "total_seconds": 8.8624,
+    "tokens": 28,
+    "tokens_per_s": 6.89,
+    "load_seconds": 0.533,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Склад",
+      "closed": 16,
+      "blocked": 5,
+      "note": "Поставщик ждёт смету."
+    },
+    "job_id": "74310a4ba70c4abab746d9d13154fc82",
+    "submit_ms": 393.5,
+    "both_numbers_given": false,
+    "extra_numbers": [
+      1
+    ]
+  },
+  {
+    "text": "Конечно, давайте составим короткую сводку по проекту \"Мобильное приложение\" на рус",
+    "ttft_s": 3.8066,
+    "total_seconds": 14.8503,
+    "tokens": 28,
+    "tokens_per_s": 6.12,
+    "load_seconds": 0.4418,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Мобильное приложение",
+      "closed": 9,
+      "blocked": 1,
+      "note": "Тестирование продолжается."
+    },
+    "job_id": "4d6f15d2ba814470aa8e35c09078b828",
+    "submit_ms": 200.9,
+    "both_numbers_given": false,
+    "extra_numbers": []
+  },
+  {
+    "text": "Витрина - это современная система управления данными, которая позволяет пользователям легко найти нужные товары и услуги в реаль",
+    "ttft_s": 2.7517,
+    "total_seconds": 6.7532,
+    "tokens": 28,
+    "tokens_per_s": 9.54,
+    "load_seconds": 0.652,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Витрина",
+      "closed": 12,
+      "blocked": 4,
+      "note": "Нужны материалы от дизайнера."
+    },
+    "job_id": "084e30c09a58462f9269d501467d7d6c",
+    "submit_ms": 263.3,
+    "both_numbers_given": false,
+    "extra_numbers": []
+  },
+  {
+    "text": "Конечно, давайте составим короткую сводку по проекту \"Отчётность\" на русском я",
+    "ttft_s": 7.0292,
+    "total_seconds": 16.7842,
+    "tokens": 28,
+    "tokens_per_s": 5.98,
+    "load_seconds": 0.7923,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Отчётность",
+      "closed": 6,
+      "blocked": 3,
+      "note": "Подтверждена проверка данных."
+    },
+    "job_id": "ade3ee8d0a1f4d3a9aa058e5fc86a6a1",
+    "submit_ms": 255.3,
+    "both_numbers_given": false,
+    "extra_numbers": []
+  },
+  {
+    "text": "Конечно, давайте составим короткую сводку по проекту \"Интеграция\". \n\n1.",
+    "ttft_s": 4.0741,
+    "total_seconds": 6.6601,
+    "tokens": 28,
+    "tokens_per_s": 11.25,
+    "load_seconds": 0.9324,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Интеграция",
+      "closed": 21,
+      "blocked": 2,
+      "note": "Команда уточняет форматы."
+    },
+    "job_id": "ede8f347beae4e0892f869e6ddb37f69",
+    "submit_ms": 338.9,
+    "both_numbers_given": false,
+    "extra_numbers": [
+      1
+    ]
+  },
+  {
+    "text": "Конечно, давайте составим короткую сводку по проекту \"База заявок\" на рус",
+    "ttft_s": 3.1411,
+    "total_seconds": 6.6138,
+    "tokens": 28,
+    "tokens_per_s": 6.23,
+    "load_seconds": 0.6481,
+    "container_rss_mib": null,
+    "input": {
+      "project": "База заявок",
+      "closed": 4,
+      "blocked": 8,
+      "note": "Не хватает доступов для тестов."
+    },
+    "job_id": "4825fe6f23d64a76ae07a1cc7399d6af",
+    "submit_ms": 213.4,
+    "both_numbers_given": false,
+    "extra_numbers": []
+  },
+  {
+    "text": "Конечно, давайте составим короткую сводку по проекту \"Обновление кабинета\"",
+    "ttft_s": 1.7305,
+    "total_seconds": 6.2325,
+    "tokens": 28,
+    "tokens_per_s": 6.3,
+    "load_seconds": 0.1176,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Обновление кабинета",
+      "closed": 10,
+      "blocked": 0,
+      "note": "Показ назначен на пятницу."
+    },
+    "job_id": "18b333d11fa441ccbc060ebc3b864778",
+    "submit_ms": 216.6,
+    "both_numbers_given": false,
+    "extra_numbers": []
+  },
+  {
+    "text": "Конечно! Вот короткая сводка по проекту \"Архив\":\n\n1. **Запуск**:",
+    "ttft_s": 2.1773,
+    "total_seconds": 4.195,
+    "tokens": 28,
+    "tokens_per_s": 13.97,
+    "load_seconds": 0.2097,
+    "container_rss_mib": null,
+    "input": {
+      "project": "Архив",
+      "closed": 2,
+      "blocked": 1,
+      "note": "Проверяется перенос документов."
+    },
+    "job_id": "2a240e1d22d14a589fae3099b9b9bfb5",
+    "submit_ms": 109.8,
+    "both_numbers_given": false,
+    "extra_numbers": []
+  }
+]

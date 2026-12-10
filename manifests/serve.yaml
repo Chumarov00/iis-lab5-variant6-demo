@@ -1,0 +1,90 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: lab5}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: project-risk, namespace: lab5}
+spec:
+  replicas: 2
+  minReadySeconds: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: project-risk}
+  template:
+    metadata:
+      labels: {app: project-risk}
+    spec:
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app: project-risk}
+      containers:
+        - name: inference
+          image: iis-project-risk:v1
+          imagePullPolicy: Never
+          ports: [{name: http, containerPort: 8000}]
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+          lifecycle:
+            preStop:
+              exec:
+                command: ["python", "-c", "import time; time.sleep(4)"]
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 2
+            failureThreshold: 40
+          resources:
+            requests: {memory: 120Mi, cpu: 50m}
+            limits: {memory: 400Mi, cpu: 500m}
+          env:
+            - {name: ROOT_PATH, value: /ml}
+            - {name: OPENBLAS_NUM_THREADS, value: "1"}
+            - {name: OMP_NUM_THREADS, value: "1"}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: project-risk, namespace: lab5}
+spec:
+  selector: {app: project-risk}
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata: {name: ml-prefix, namespace: lab5}
+spec:
+  stripPrefix:
+    prefixes: [/ml]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: project-risk
+  namespace: lab5
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: lab5-ml-prefix@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /ml
+            pathType: Prefix
+            backend:
+              service:
+                name: project-risk
+                port: {name: http}

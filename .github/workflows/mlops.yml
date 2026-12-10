@@ -1,0 +1,59 @@
+name: MLOps
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-train.txt
+      - run: pip install -r requirements-train.txt
+      - name: Reproduce training
+        run: |
+          python -m src.generate
+          python -m src.generate --seed 44 --shift --rows 1500 --out data/shift.csv
+          dvc repro
+      - name: Gate
+        shell: bash
+        run: |
+          gate_case=$(python -c 'import yaml; print(yaml.safe_load(open("params.yaml"))["ci"]["gate_case"])')
+          if [ "$gate_case" = shift ]; then
+            python -m src.pipeline evaluate --dataset data/shift.csv --output artifacts/shift_metrics.json
+            export QUALITY_METRICS=artifacts/shift_metrics.json
+          fi
+          python -m pytest -q
+          python -m src.variants
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approved-models
+          path: artifacts/model*.joblib
+  image:
+    name: Build and verify image
+    needs: [quality]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: approved-models
+          path: artifacts
+      - run: docker build -t project-risk:ci .
+      - name: Start and test built image
+        run: |
+          docker run -d --name risk-ci -p 127.0.0.1:18805:8000 project-risk:ci
+          for attempt in $(seq 20); do
+            if curl -fsS http://127.0.0.1:18805/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs risk-ci
+          exit 1

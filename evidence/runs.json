@@ -1,0 +1,48 @@
+{
+  "best": "logreg-0.1",
+  "runs": [
+    {
+      "model": "logreg-0.1",
+      "C": 0.1,
+      "val_f1": 0.8663967611336032,
+      "val_precision": 0.9029535864978903,
+      "val_recall": 0.8326848249027238,
+      "run_id": "7c929225e074416e911dad70cd424d0d"
+    },
+    {
+      "model": "logreg-1.0",
+      "C": 1.0,
+      "val_f1": 0.8650793650793651,
+      "val_precision": 0.8825910931174089,
+      "val_recall": 0.8482490272373541,
+      "run_id": "bc39a2bff8d34db3b04f57eae219e23a"
+    },
+    {
+      "model": "logreg-5.0",
+      "C": 5.0,
+      "val_f1": 0.8650793650793651,
+      "val_precision": 0.8825910931174089,
+      "val_recall": 0.8482490272373541,
+      "run_id": "2fd3d29491ba4dda90dcb46f186abfc9"
+    },
+    {
+      "model": "rf-4",
+      "max_depth": 4,
+      "n_estimators": 90,
+      "val_f1": 0.5344352617079889,
+      "val_precision": 0.9150943396226415,
+      "val_recall": 0.377431906614786,
+      "run_id": "5b606bda69ed4f2e8d8a32610ba3e1d3"
+    },
+    {
+      "model": "rf-10",
+      "max_depth": 10,
+      "n_estimators": 120,
+      "val_f1": 0.7860262008733624,
+      "val_precision": 0.8955223880597015,
+      "val_recall": 0.7003891050583657,
+      "run_id": "049fb613eb0f48668e2e64c0e0c24b79"
+    }
+  ],
+  "raw_sha256": "e203cb57e971fb75fdfa230f423dd9713efd2ffdd6ca56ba4bff3992bfd96a3b"
+}
