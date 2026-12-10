@@ -103,7 +103,7 @@ def generate(payload):
         with httpx.Client(base_url=OLLAMA, timeout=65, trust_env=False) as client:
             with client.stream("POST", "/api/generate", json={"model": MODEL, "prompt": prompt,
                                "stream": True, "keep_alive": "90s",
-                               "options": {"seed": 180, "temperature": 0.1, "num_predict": 28,
+                               "options": {"seed": 180, "temperature": 0.1, "num_predict": 80,
                                            "num_ctx": 512, "num_thread": 2}}) as response:
                 response.raise_for_status()
                 for line in response.iter_lines():

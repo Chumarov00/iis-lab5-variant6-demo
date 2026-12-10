@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сводка проекта — ЛР 5</title><style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f3f5fa;color:#17233a;margin:0;padding:24px}
+main{max-width:660px;margin:20px auto;background:white;border-radius:16px;padding:24px;box-shadow:0 6px 25px #14265019}
+label{display:block;font-weight:600;margin:12px 0 4px}input,textarea,button{box-sizing:border-box;font:inherit;width:100%;padding:10px;border:1px solid #aeb9ca;border-radius:7px}textarea{min-height:84px}button{background:#215bcb;color:white;border:0;margin-top:18px;cursor:pointer}button:disabled{opacity:.6}#result{white-space:pre-wrap;background:#eef3ff;padding:14px;border-radius:8px;min-height:24px}small{color:#4d5f78}
+</style></head><body><main><h1>Сводка проекта</h1><p>Учебная языковая модель составляет короткую сводку по введённым данным.</p>
+<form id="form"><label for="project">Название проекта</label><input id="project" maxlength="70" required value="Учебный проект">
+<label for="closed">Выполнено задач</label><input id="closed" type="number" min="0" max="500" required value="7">
+<label for="blocked">Заблокировано задач</label><input id="blocked" type="number" min="0" max="500" required value="2">
+<label for="note">Комментарий</label><textarea id="note" maxlength="180">Идёт согласование результатов.</textarea><button id="submit">Составить сводку</button></form>
+<p id="result" role="status">Здесь появится ответ модели.</p><small>Модель небольшая, работает на процессоре и может ошибаться. Не вводите личные данные. <a href="/docs">Открыть документацию API</a>.</small>
+<script>
+const form=document.querySelector('#form'), result=document.querySelector('#result'), button=document.querySelector('#submit');
+form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;result.textContent='Задание отправляется…';try{
+const payload={project:document.querySelector('#project').value,closed:Number(document.querySelector('#closed').value),blocked:Number(document.querySelector('#blocked').value),note:document.querySelector('#note').value};
+const response=await fetch('/summarize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+if(!response.ok)throw Error(response.status===429?'Слишком много запросов. Подождите минуту.':'Не удалось отправить запрос ('+response.status+').');
+const job=await response.json();result.textContent='Модель работает. Ответ может занять больше минуты…';
+for(let i=0;i<90;i++){await new Promise(r=>setTimeout(r,2000));const check=await fetch('/summarize/'+encodeURIComponent(job.job_id));if(!check.ok)throw Error('Не удалось получить состояние задания.');const data=await check.json();if(data.status==='done'){result.textContent=data.result.text;return}if(data.status==='failed')throw Error('Не удалось выполнить задание модели.');}
+throw Error('Время ожидания истекло. Попробуйте позже.');
+}catch(error){result.textContent=error.message;}finally{button.disabled=false;}});
+</script></main></body></html>
