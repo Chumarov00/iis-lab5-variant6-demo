@@ -5,5 +5,4 @@ mlflow.db*
 mlruns/
 mlartifacts/
 data/
-artifacts/*
-!artifacts/model.joblib
+artifacts/
