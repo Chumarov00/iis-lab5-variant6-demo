@@ -17,7 +17,7 @@ const payload={project:document.querySelector('#project').value,closed:Number(do
 const response=await fetch('/summarize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
 if(!response.ok)throw Error(response.status===429?'Слишком много запросов. Подождите минуту.':'Не удалось отправить запрос ('+response.status+').');
 const job=await response.json();result.textContent='Модель работает. Ответ может занять больше минуты…';
-for(let i=0;i<90;i++){await new Promise(r=>setTimeout(r,2000));const check=await fetch('/summarize/'+encodeURIComponent(job.job_id));if(!check.ok)throw Error('Не удалось получить состояние задания.');const data=await check.json();if(data.status==='done'){result.textContent=data.result.text;return}if(data.status==='failed')throw Error('Не удалось выполнить задание модели.');}
+for(let i=0;i<150;i++){await new Promise(r=>setTimeout(r,2000));const check=await fetch('/summarize/'+encodeURIComponent(job.job_id));if(!check.ok)throw Error('Не удалось получить состояние задания.');const data=await check.json();if(data.status==='done'){result.textContent=data.result.text;return}if(data.status==='failed')throw Error('Не удалось выполнить задание модели.');}
 throw Error('Время ожидания истекло. Попробуйте позже.');
 }catch(error){result.textContent=error.message;}finally{button.disabled=false;}});
 </script></main></body></html>

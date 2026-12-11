@@ -14,7 +14,7 @@ services:
     environment: &llm-env
       RABBIT_URL: amqp://project:local-lab-only@rabbit:5672/%2f
       OLLAMA_URL: http://ollama:11434
-      OLLAMA_MODEL: qwen2.5:0.5b
+      OLLAMA_MODEL: qwen2.5:1.5b
       LLM_JOB_DB: /data/jobs.sqlite
     volumes: ['jobs:/data']
     depends_on:
@@ -48,7 +48,7 @@ services:
   model-init:
     image: ollama/ollama:0.9.6
     entrypoint: ['/bin/sh', '-c']
-    command: ['until ollama list >/dev/null 2>&1; do sleep 3; done; ollama pull qwen2.5:0.5b']
+    command: ['until ollama list >/dev/null 2>&1; do sleep 3; done; ollama pull qwen2.5:1.5b']
     environment:
       OLLAMA_HOST: http://ollama:11434
     depends_on: ['ollama']

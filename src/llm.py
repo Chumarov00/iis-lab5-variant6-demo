@@ -89,10 +89,10 @@ def sample_rss(stop, samples):
 
 
 def generate(payload):
-    prompt = (f"Составь короткую сводку по проекту «{payload['project']}» на русском языке. "
-              f"Закрыто задач: {payload['closed']}. Заблокировано задач: {payload['blocked']}. "
-              f"Комментарий: {payload['note']}. Повтори оба числа и сохраняй факты без домыслов. "
-              "Одно или два предложения.")
+    prompt = ("Составь короткую сводку из одного предложения по этим данным. Не придумывай новые сведения. "
+              f"Название проекта: {payload['project']}. Выполнено {payload['closed']} задач. "
+              f"Отдельно есть ещё {payload['blocked']} заблокированных задач. "
+              f"Комментарий: {payload['note']}. Включи название проекта, оба количества и комментарий в ответ. Сводка:")
     parts, samples = [], []
     stop = threading.Event()
     monitor = threading.Thread(target=sample_rss, args=(stop, samples), daemon=True)
@@ -100,10 +100,10 @@ def generate(payload):
     started = time.perf_counter()
     first = final = None
     try:
-        with httpx.Client(base_url=OLLAMA, timeout=65, trust_env=False) as client:
+        with httpx.Client(base_url=OLLAMA, timeout=180, trust_env=False) as client:
             with client.stream("POST", "/api/generate", json={"model": MODEL, "prompt": prompt,
                                "stream": True, "keep_alive": "90s",
-                               "options": {"seed": 180, "temperature": 0.1, "num_predict": 80,
+                               "options": {"seed": 180, "temperature": 0.1, "num_predict": 96,
                                            "num_ctx": 512, "num_thread": 2}}) as response:
                 response.raise_for_status()
                 for line in response.iter_lines():
